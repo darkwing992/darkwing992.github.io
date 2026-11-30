@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="generator" content="games-page">
+<title>My Games</title>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--card:rgba(16,22,56,.82);--line:rgba(255,255,255,.14);--gold:#ffcf3f;--txt:#fff;--sub:#c8d0f5}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#0b1030}
+body{min-height:100vh;font-family:Rubik,system-ui,sans-serif;color:var(--txt);
+  background:radial-gradient(ellipse at 50% 125%,#ff9a5b 0%,#b24c7a 22%,#3b2a6e 48%,#121a44 75%,#0b1030 100%) fixed}
+.stars{position:fixed;inset:0;pointer-events:none;opacity:.8;
+  background-image:radial-gradient(1.5px 1.5px at 12% 18%,#fff,transparent),radial-gradient(1px 1px at 28% 8%,#fff,transparent),radial-gradient(2px 2px at 44% 24%,#fffbe0,transparent),
+  radial-gradient(1px 1px at 61% 12%,#fff,transparent),radial-gradient(1.5px 1.5px at 77% 30%,#fff,transparent),radial-gradient(1px 1px at 88% 9%,#fff,transparent),
+  radial-gradient(1px 1px at 8% 40%,#fff,transparent),radial-gradient(1.5px 1.5px at 93% 46%,#fff,transparent),radial-gradient(1px 1px at 35% 44%,#fff,transparent)}
+header{position:relative;text-align:center;padding:64px 16px 26px}
+h1{font-family:Bungee,Rubik,sans-serif;font-size:clamp(38px,8vw,72px);line-height:1.05;text-shadow:0 5px 0 #ff6b4a,0 12px 30px rgba(0,0,0,.45)}
+.subtitle{color:var(--sub);margin-top:12px;font-size:clamp(16px,2.4vw,20px)}
+main{position:relative;max-width:1040px;margin:0 auto;padding:16px 16px 8px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:26px}
+.game{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;
+  box-shadow:0 16px 44px rgba(0,0,0,.45);transition:transform .16s ease,box-shadow .16s ease;backdrop-filter:blur(6px)}
+.game:hover{transform:translateY(-6px);box-shadow:0 24px 56px rgba(0,0,0,.55)}
+.art{display:block;aspect-ratio:16/9;line-height:0}
+.art svg{width:100%;height:100%;display:block}
+.info{padding:20px 22px 24px;display:flex;flex-direction:column;gap:8px;flex:1}
+.tag{color:var(--gold);font-weight:800;font-size:13px;letter-spacing:1.5px;text-transform:uppercase}
+.info h2{font-family:Bungee,Rubik,sans-serif;font-size:30px;font-weight:400}
+.desc{color:var(--sub);line-height:1.5;flex:1}
+.play{align-self:flex-start;margin-top:10px;display:inline-flex;align-items:center;gap:10px;font-family:Bungee,Rubik,sans-serif;font-size:24px;
+  color:#2a1600;text-decoration:none;background:linear-gradient(#ffe066,#ffb21e);padding:12px 36px;border-radius:14px;
+  box-shadow:0 5px 0 #b87400,0 10px 24px rgba(255,178,30,.35);transition:transform .08s,box-shadow .08s}
+.play:hover{transform:translateY(-2px)}
+.play:active{transform:translateY(3px);box-shadow:0 2px 0 #b87400}
+.play:focus-visible,.art:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.play svg{width:20px;height:20px}
+.empty{grid-column:1/-1;text-align:center;color:var(--sub);background:var(--card);border:1px dashed var(--line);border-radius:20px;padding:40px 20px}
+footer{position:relative;text-align:center;color:rgba(255,255,255,.55);padding:44px 16px 36px;font-size:13px}
+@media (prefers-reduced-motion:reduce){.game,.play{transition:none}.game:hover{transform:none}}
+</style>
+</head>
+<body>
+<div class="stars"></div>
+<header>
+  <h1 id="title">My Games</h1>
+  <p class="subtitle" id="subtitle">Pick a game and press Play</p>
+</header>
+<main id="games"></main>
+<footer id="foot"></footer>
+
+<!-- games.js is written by "Publish Games Page.bat": it holds the page title and each game's address -->
+<script src="games.js"></script>
+<script>
+(function(){
+// card pictures, drawn with SVG (no image files)
+const ART={
+skyfall:`<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A floating island with a glider">
+  <defs><linearGradient id="sfSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f8fe6"/><stop offset=".65" stop-color="#9fd4ff"/><stop offset="1" stop-color="#ffd9b0"/></linearGradient>
+  <linearGradient id="sfRock" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a6a45"/><stop offset="1" stop-color="#5a3a26"/></linearGradient></defs>
+  <rect width="320" height="180" fill="url(#sfSky)"/>
+  <circle cx="262" cy="36" r="18" fill="#fff4d6"/><circle cx="262" cy="36" r="28" fill="#fff4d6" opacity=".25"/>
+  <g fill="#fff" opacity=".92"><ellipse cx="62" cy="40" rx="28" ry="9"/><ellipse cx="80" cy="34" rx="18" ry="10"/><ellipse cx="200" cy="58" rx="24" ry="7"/><ellipse cx="214" cy="53" rx="14" ry="8"/></g>
+  <path d="M286 0 A150 150 0 0 1 320 40 L320 0Z" fill="#ff5a2e" opacity=".35"/>
+  <path d="M70 118 Q160 98 250 118 L200 168 Q160 178 120 168Z" fill="url(#sfRock)"/>
+  <ellipse cx="160" cy="118" rx="92" ry="17" fill="#6fbf45"/><ellipse cx="160" cy="114" rx="86" ry="13" fill="#82cc57"/>
+  <path d="M146 114 Q160 120 176 114" stroke="#d2b98a" stroke-width="4" fill="none"/>
+  <rect x="118" y="96" width="22" height="15" fill="#f3d9b1"/><path d="M115 97 L129 87 L143 97Z" fill="#e0664f"/><rect x="126" y="102" width="6" height="9" fill="#8a5a3a"/>
+  <rect x="178" y="98" width="18" height="13" fill="#cfe7f5"/><path d="M175 99 L187 90 L199 99Z" fill="#4f7fe0"/>
+  <g fill="#2f7d4a"><path d="M92 112 L100 92 L108 112Z"/><path d="M212 112 L219 95 L226 112Z"/><path d="M226 115 L232 100 L238 115Z" fill="#3b8f55"/></g>
+  <g transform="translate(205 52) rotate(-8)"><path d="M-30 0 L30 0 L36 5 L-36 5Z" fill="#ffd23f"/><rect x="-30" y="0" width="60" height="2" fill="#283350"/>
+    <path d="M-6 5 L-3 20 M6 5 L3 20" stroke="#1c2233" stroke-width="1.4"/><circle cx="0" cy="23" r="3.2" fill="#f1c9a5"/><rect x="-2.5" y="26" width="5" height="9" rx="2" fill="#ff7a45"/></g>
+</svg>`,
+blockcraft:`<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A landscape made of blocks">
+  <rect width="320" height="180" fill="#8fd3ff"/><rect y="110" width="320" height="70" fill="#7ec8f5"/>
+  <rect x="246" y="22" width="26" height="26" fill="#fff3a8"/><rect x="250" y="26" width="18" height="18" fill="#ffe27a"/>
+  <g fill="#fff" opacity=".95"><rect x="40" y="30" width="48" height="12"/><rect x="52" y="22" width="24" height="10"/><rect x="150" y="44" width="36" height="10"/></g>
+  ${(()=>{let s='';const H=[5,5,6,6,6,7,7,6,5,5,5,6,7,8,8,7,6,6,5,5];for(let i=0;i<H.length;i++){const x=i*16,top=180-H[i]*14;
+    s+=`<rect x="${x}" y="${top}" width="16" height="10" fill="#5fae46"/><rect x="${x}" y="${top}" width="16" height="3" fill="#7ccf4f"/>`;
+    for(let y=top+10;y<180;y+=14){const stone=y>top+38;s+=`<rect x="${x}" y="${y}" width="16" height="14" fill="${stone?'#8f949b':'#8a5a3a'}"/><rect x="${x}" y="${y}" width="16" height="14" fill="none" stroke="rgba(0,0,0,.18)"/>`;}
+    s+=`<rect x="${x}" y="${top}" width="16" height="10" fill="none" stroke="rgba(0,0,0,.18)"/>`;}return s;})()}
+  <g><rect x="72" y="62" width="8" height="34" fill="#7a5434"/>
+    <rect x="56" y="38" width="40" height="28" fill="#3f8f3a"/><rect x="62" y="30" width="28" height="12" fill="#4fa63f"/>
+    <rect x="56" y="38" width="40" height="28" fill="none" stroke="rgba(0,0,0,.2)"/></g>
+  <g><rect x="196" y="66" width="44" height="30" fill="#c8894d"/><rect x="196" y="66" width="44" height="30" fill="none" stroke="rgba(0,0,0,.25)"/>
+    <path d="M190 68 L218 48 L246 68Z" fill="#a7adb7"/><rect x="212" y="78" width="12" height="18" fill="#6b4320"/><rect x="200" y="72" width="8" height="8" fill="#9fd8ff"/><rect x="228" y="72" width="8" height="8" fill="#9fd8ff"/></g>
+</svg>`,
+default:`<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="180" fill="#2b3a7a"/><text x="160" y="102" font-family="Bungee,sans-serif" font-size="36" fill="#ffcf3f" text-anchor="middle">PLAY</text></svg>`
+};
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl=u=>/^https?:\/\//i.test(String(u||''))?String(u):'#';
+const playIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4v16l13-8z"/></svg>';
+const site=window.SITE||{},games=Array.isArray(window.GAMES)?window.GAMES:[];
+const title=site.title||'My Games';
+document.title=title;document.getElementById('title').textContent=title;
+if(site.subtitle)document.getElementById('subtitle').textContent=site.subtitle;
+const main=document.getElementById('games');
+if(!games.length){main.innerHTML='<div class="empty">No games yet. Run <b>Publish Games Page.bat</b> to add them.</div>';}
+for(const g of games){
+  const url=safeUrl(g.url),card=document.createElement('article');card.className='game';
+  card.innerHTML=`<a class="art" href="${esc(url)}" aria-label="Play ${esc(g.name)}">${ART[g.art]||ART.default}</a>
+    <div class="info"><div class="tag">${esc(g.tag)}</div><h2>${esc(g.name)}</h2><p class="desc">${esc(g.desc)}</p>
+    <a class="play" href="${esc(url)}">${playIcon}Play</a></div>`;
+  main.appendChild(card);
+}
+document.getElementById('foot').textContent=`${title} · ${new Date().getFullYear()}`;
+})();
+</script>
+</body>
+</html>

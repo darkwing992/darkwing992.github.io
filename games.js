@@ -1,0 +1,3 @@
+// Written by "Publish Games Page.bat" - run it again to update the addresses.
+window.SITE = {"title":"darkwings games","subtitle":"Pick a game and press Play"};
+window.GAMES = [{"name":"Skyfall Royale","art":"skyfall","tag":"Battle royale - online with friends","desc":"Jump off the Skybarge, loot crates, build cover and be the last one standing. Play online with friends or against bots.","url":"https://play.darkwingsgames.com/"},{"name":"BlockCraft","art":"blockcraft","tag":"Sandbox - build \u0026 explore","desc":"Mine, build and craft in a world made of blocks. Play survival or creative - your worlds are saved in your browser.","url":"https://darkwing992.github.io/blockcraft/"}];

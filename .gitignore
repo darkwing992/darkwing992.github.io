@@ -1,0 +1,4 @@
+.claude/
+*.tmp
+games-page.json
+custom-domain.json
