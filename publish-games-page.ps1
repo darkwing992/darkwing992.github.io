@@ -42,7 +42,11 @@ if (Test-Path (Join-Path $SKY 'publish-target.txt')) {
   $skyRepo = (Get-Content (Join-Path $SKY 'publish-target.txt') -Raw).Trim()
   $owner = $skyRepo.Split('/')[0].ToLower()
   $skyUrl = Pages-Url $skyRepo
-  if (Test-Path (Join-Path $SKY 'CNAME')) { $skyUrl = "https://$((Get-Content (Join-Path $SKY 'CNAME') -Raw).Trim())/" }
+  if (Test-Path (Join-Path $SKY 'CNAME')) {
+    # use https once GitHub has made the padlock certificate; until then http (GitHub upgrades it to https later)
+    $skyHost = (Get-Content (Join-Path $SKY 'CNAME') -Raw).Trim()
+    $skyUrl = if (Test-Url "https://$skyHost/" 'Skyfall') { "https://$skyHost/" } else { "http://$skyHost/" }
+  }
 }
 if (-not $owner) { $owner = (Ask "Your GitHub username" (Saved 'owner' '')).ToLower() }
 if ($owner -notmatch '^[a-z0-9-]+$') { Quit "Please run it again and type your GitHub username." }
@@ -53,6 +57,9 @@ else { Warn "Skyfall Royale ($skyUrl) isn't loading yet - its Play button will w
 $bcRepo = Ask "BlockCraft's GitHub repository" (Saved 'bcRepo' "$owner/blockcraft")
 if ($bcRepo -notmatch '^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$') { Quit "That should look like yourname/blockcraft." }
 $bcUrl = Pages-Url $bcRepo
+# GitHub serves all of your sites on the same address as the games page, so link BlockCraft as /blockcraft/ -
+# that keeps working whatever domain the games page is on, without relying on GitHub's forwarding
+$bcLink = if ($bcRepo.Split('/')[0].ToLower() -eq $owner) { "/$($bcRepo.Split('/')[1])/" } else { $bcUrl }
 if (Test-Url $bcUrl 'BlockCraft') { Ok "BlockCraft: $bcUrl" }
 else {
   Warn "BlockCraft isn't on the web yet. Switch on GitHub Pages for it (one time):"
@@ -73,7 +80,7 @@ $games = @(
   [ordered]@{ name = 'Skyfall Royale'; art = 'skyfall'; tag = 'Battle royale - online with friends'
     desc = 'Jump off the Skybarge, loot crates, build cover and be the last one standing. Play online with friends or against bots.'; url = $skyUrl },
   [ordered]@{ name = 'BlockCraft'; art = 'blockcraft'; tag = 'Sandbox - build & explore'
-    desc = 'Mine, build and craft in a world made of blocks. Play survival or creative - your worlds are saved in your browser.'; url = $bcUrl }
+    desc = 'Mine, build and craft in a world made of blocks. Play survival or creative - your worlds are saved in your browser.'; url = $bcLink }
 )
 $js = "// Written by ""Publish Games Page.bat"" - run it again to update the addresses.`r`n" +
       "window.SITE = " + (ConvertTo-Json -InputObject $site -Compress) + ";`r`n" +

@@ -89,7 +89,8 @@ blockcraft:`<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" role="
 default:`<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="180" fill="#2b3a7a"/><text x="160" y="102" font-family="Bungee,sans-serif" font-size="36" fill="#ffcf3f" text-anchor="middle">PLAY</text></svg>`
 };
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const safeUrl=u=>/^https?:\/\//i.test(String(u||''))?String(u):'#';
+// full web addresses, or a path on this same site like /blockcraft/
+const safeUrl=u=>{u=String(u||'');return /^https?:\/\//i.test(u)||/^\/[A-Za-z0-9._~\/-]*$/.test(u)?u:'#';};
 const playIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4v16l13-8z"/></svg>';
 const site=window.SITE||{},games=Array.isArray(window.GAMES)?window.GAMES:[];
 const title=site.title||'My Games';
